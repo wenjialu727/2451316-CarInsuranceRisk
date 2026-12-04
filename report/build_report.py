@@ -448,7 +448,7 @@ p("第一，尾部仍是硬伤。测试集原始/缩尾比 2.190，全样本附�
 p("第二，单次测试的高 Gini 不稳定。3 次重复 5 折的 OOF 主体 Gini 均值约 0.20–0.22，远低于测试集组合主体的 0.2457，更低于原始目标的 0.4689；报告不能把 0.469 当成“模型真实水平”。")
 p("第三，分类的绝对区分度有限。AUC 0.634、Top5 精确率 12.6%，适合“复核排序”，不适合“自动拒保”。AUC 的提升主要来自 offset，复杂模型没有带来更多。")
 p("第四，外部有效性不足。只有一份法国数据、一个抽样样本、一个时间切面；没有中国数据、没有保单层面的驾驶行为/里程/道路环境，也没有费用与监管结构。")
-p("第五，工程层面仍是原型。模型对象 118 MB，不能入 Git；原型没有权限、版本、监控、回滚；这些是生产化的成本，不应被忽略。")
+p("第五，工程层面仍是原型。完整模型对象 118 MB，不能入 Git；已另导出 49 KB 的轻量部署对象供 Shiny 启动，但权限、版本、监控、回滚仍缺；这些是生产化的成本，不应被忽略。")
 h2("7.3 改进方向")
 numbered([
     "尾部：用 EVT/GPD 或分层再保结构替代单一 load；对第 10 档做专门的尾部模型，并用更多重复样本估计资本要求。",
@@ -516,10 +516,13 @@ numbered([
     "Rscript code/07_ranking_comparison.R",
     "Rscript code/08_model_search.R",
     "Rscript code/09_finalize_v2.R",
-    "Rscript code/10_stability_value.R；Rscript code/11_review_value.R",
+    "Rscript code/10_stability_value.R",
+    "Rscript code/11_review_value.R",
+    "Rscript code/12_make_app_model.R（仓库已附 models_app.rds，可跳过）",
     "Rscript app/smoke_test.R；shiny::runApp('app')",
 ])
-p("大模型对象（`results/models_v2.rds` 约 118 MB、`models_search.rds` 约 354 MB）不入 Git；仓库保留脚本、CSV 结果与图表，审查人可在本地重跑生成。原始 ARFF 也不入库，避免超过课程 10 MB 数据限制。")
+p("大模型对象（results/models_v2.rds 约 118 MB、models_search.rds 约 354 MB）不入 Git。")
+p("另提供 49 KB 的轻量部署对象 models_app.rds，仓库保留脚本、CSV 结果与图表，审查人可在本地重跑生成；原始 ARFF 也不入库，避免超过课程 10 MB 数据限制。")
 
 h1("附录 B  交付文件")
 table(
