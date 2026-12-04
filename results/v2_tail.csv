@@ -1,0 +1,9 @@
+"item","value"
+"load_full",1.49720800271971
+"load_train",1.19577461531841
+"test_raw_win",2.19020804689347
+"test_body_cal",0.97979066345893
+"test_raw_cal_trainload",0.534930371273153
+"test_raw_cal_full_load",0.669776747647988
+"test_suggested_cal_trainload",0.722156001218757
+"test_suggested_cal_full_load",0.904198609324783

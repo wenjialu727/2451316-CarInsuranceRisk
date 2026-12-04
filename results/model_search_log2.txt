@@ -1,0 +1,98 @@
+Warning message:
+package 'pROC' was built under R version 4.6.2 
+================ 模型搜索日志 ================
+时间: 2026-12-03 18:32  seed = 20261203
+
+训练/测试保单: 69983 / 29996 
+训练/测试赔案: 2716 / 1162 
+全样本 raw/win: 1.4972  训练集: 1.1958 
+
+== 3. 频率模型 ==
+Warning messages:
+1: In theta.ml(Y, mu, sum(w), w, limit = control$maxit, trace = control$trace >  :
+  iteration limit reached
+2: In sqrt(1/i) : NaNs produced
+3: In theta.ml(Y, mu, sum(w), w, limit = control$maxit, trace = control$trace >  :
+  iteration limit reached
+4: In sqrt(1/i) : NaNs produced
+Poisson AIC 22241.4  NB AIC 22184.7  theta 1.116 
+NB-int AIC 22265.9 
+GAM-NB AIC 22189.8  edf 71 
+Hurdle occurrence AIC 27812 
+
+== 4. 强度模型 ==
+Gamma base dev/df 1.0232  Pearson disp 2.2744 
+Gamma full dev/df 0.9865  Pearson disp 1.8985 
+GAM-Gamma dev/df 0.9854 
+
+== 5. 分类模型 ==
+logit AIC 27453.5  logit-offset AIC 27767.1  cloglog AIC 27812 
+
+== 6. Tweedie 模型 ==
+Tweedie-win dev.expl 7.36 %  Tweedie-raw dev.expl 15.12 %
+
+== 7. 测试集预测与指标 ==
+load_train 1.1958  load_full 1.4972 
+    model deviance  mae_rate rmse_rate      gini gini_expo     top10 top10_expo
+1 Poisson 7294.552 0.1854681  1.677709 0.2480465 0.3274425 0.2316152  0.2536613
+2      NB 7294.848 0.1857309  1.677695 0.2482361 0.3274565 0.2298352  0.2539269
+3  NB-int 7293.414 0.1856065  1.677685 0.2358941 0.3024419 0.2329391  0.2600679
+4  GAM-NB 7294.028 0.1857606  1.677683 0.2488607 0.3272794 0.2283039  0.2545900
+5  Hurdle 8363.553 0.1855811  1.680877 0.2542810 0.2245271 0.2315004  0.1677475
+           model      mae     rmse mean_pred
+1      sev_gamma 1259.690 2750.906  1643.419
+2 sev_gamma_full 1299.448 2784.913  1661.968
+3  sev_gam_gamma 1301.597 2787.003  1661.791
+4      sev_lnorm 1316.157 2751.972  1720.680
+5 sev_lnorm_full 1329.242 2758.590  1735.510
+         model       auc      brier cal_intercept cal_slope precision_top5
+1        logit 0.6054506 0.04729078   -0.06629384 0.9759435      0.1020000
+2 logit+offset 0.6344320 0.04727983   -1.44118131 0.4774240      0.1260000
+3      cloglog 0.6339239 0.04729461   -1.46191746 0.4685392      0.1246667
+  recall_top5 precision_top10 recall_top10
+1   0.1015936      0.08933333    0.1779548
+2   0.1254980      0.10666667    0.2124834
+3   0.1241700      0.10766667    0.2144754
+                  model  gini_win gini_win_expo  gini_raw gini_raw_expo
+1     Compound-NB-Gamma 0.2456602     0.3158978 0.4688609     0.4659250
+2  Compound-NBint-Gamma 0.2324120     0.2934326 0.4545570     0.4207476
+3  Compound-GAMNB-Gamma 0.2462097     0.3155953 0.4687031     0.4639953
+4  Compound-NB-GAMGamma 0.2374271     0.3098758 0.4162777     0.4195963
+5 Compound-NB-GammaFull 0.2356669     0.3076920 0.4258974     0.4291158
+6          Hurdle-Gamma 0.2643845     0.2276502 0.3527225     0.2548894
+7           Tweedie-win 0.2384445     0.2997669 0.4534588     0.4345849
+8           Tweedie-raw 0.1894810     0.2323596 0.4409759     0.4049397
+  top10_win top10_win_expo top10_raw top10_raw_expo  cal_body cal_raw_trainload
+1 0.2142469      0.2455849 0.4742144     0.48852262 0.9797907         0.5349304
+2 0.2155423      0.2596050 0.4714176     0.49492385 0.9794645         0.5347523
+3 0.2185167      0.2457289 0.4761639     0.48858836 0.9796658         0.5348622
+4 0.2160054      0.2490753 0.4863696     0.50146861 0.9871372         0.5389413
+5 0.1957265      0.2581166 0.4623701     0.50898487 0.9869447         0.5388362
+6 0.2086744      0.1450582 0.1300612     0.09939243 1.4504642         0.7919012
+7 0.1923203      0.2256859 0.4608149     0.47943715 1.1776161         0.6429359
+8 0.1554851      0.1803535 0.4423738     0.45372813 1.5222773         0.6950378
+  cal_raw_full
+1    0.6697767
+2    0.6695538
+3    0.6696914
+4    0.6747988
+5    0.6746672
+6    0.9915253
+7    0.8050086
+8    0.6950378
+# A tibble: 10 × 8
+   model               bin     n exposure pred_pp obs_cost ratio loss_share
+   <chr>             <int> <int>    <dbl>   <dbl>    <dbl> <dbl>      <dbl>
+ 1 Compound-NB-Gamma     1  3000    1904.    52.0     31.6 0.608          1
+ 2 Compound-NB-Gamma     2  3000    1826.    66.0     90.1 1.37           1
+ 3 Compound-NB-Gamma     3  3000    1761.    75.5     40.3 0.534          1
+ 4 Compound-NB-Gamma     4  3000    1695.    84.7     85.6 1.01           1
+ 5 Compound-NB-Gamma     5  3000    1668.    94.3    112.  1.19           1
+ 6 Compound-NB-Gamma     6  3000    1589.   106.     122.  1.15           1
+ 7 Compound-NB-Gamma     7  2999    1469.   122.     164.  1.34           1
+ 8 Compound-NB-Gamma     8  2999    1413.   148.     181.  1.22           1
+ 9 Compound-NB-Gamma     9  2999    1323.   196.     155.  0.792          1
+10 Compound-NB-Gamma    10  2999    1212.   355.     343.  0.967          1
+
+MODEL_SEARCH_DONE
+MODEL_SEARCH_DONE

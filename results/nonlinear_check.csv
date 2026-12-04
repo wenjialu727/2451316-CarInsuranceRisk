@@ -1,0 +1,7 @@
+"check","value"
+"logistic AUC",0.6055
+"logistic AIC",27453.5
+"GAM-logistic AUC",0.6084
+"GAM-logistic AIC",27442.3
+"NB 测试偏差",2241.8
+"GAM-NB 测试偏差",2202.6

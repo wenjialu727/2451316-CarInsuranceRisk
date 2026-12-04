@@ -1,0 +1,21 @@
+Warning message:
+package 'pROC' was built under R version 4.6.2 
+                 set frac n_review precision recall  lift captured_claim
+1        OOF cloglog 0.05     4999   0.12903 0.1286 2.572            645
+2        OOF cloglog 0.10     9998   0.10862 0.2166 2.165           1086
+3        OOF cloglog 0.20    19996   0.08802 0.3509 1.755           1760
+4 Test cloglog+Platt 0.05     1500   0.12467 0.1242 2.483            187
+5 Test cloglog+Platt 0.10     3000   0.10767 0.2145 2.144            323
+6 Test cloglog+Platt 0.20     6000   0.08817 0.3513 1.756            529
+  avg_amount_captured
+1                1498
+2                1444
+3                1311
+4                1350
+5                1402
+6                1278
+    scenario review_cost avg_body_claim break_even_precision
+1 低成本复核          25           1287              0.01942
+2 中成本复核          50           1287              0.03884
+3 高成本复核         100           1287              0.07767
+REVIEW_VALUE_DONE

@@ -1,0 +1,34 @@
+# 运行与临时产物
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+scratch/
+dist/
+*.zip
+
+# 大模型对象：可由 code/09_finalize_v2.R 重新生成
+results/*.rds
+results/*.RDS
+# 轻量部署模型必须入库，供 Shiny 原型直接启动
+!results/models_app.rds
+
+# 原始数据超出课程 10MB 限制，只保留下载说明
+data/raw/
+
+# 视频中间产物
+video/audio/
+video/slides/
+video/part*.mp4
+video/concat.txt
+video/make_audio.ps1
+
+# Office 临时文件
+~$*
+
+video/check/
+results/app_*.txt
+
+
+results/app_*.log
+

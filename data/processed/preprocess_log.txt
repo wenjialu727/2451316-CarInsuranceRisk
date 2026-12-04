@@ -1,0 +1,52 @@
+================ 预处理日志 ================
+时间: 2026-12-03 15:59 
+
+== Step 1 读取 ARFF ==
+freq 原始维度: 678013 x 12 
+sev  原始维度: 26639 x 2 
+freq 列名: IDpol, ClaimNb, Exposure, Area, VehPower, VehAge, DrivAge, BonusMalus, VehBrand, VehGas, Density, Region 
+
+== Step 2 类型整理 ==
+VehPower 档位: 4,5,6,7,8,9,10,11,12,13,14,15 
+VehBrand 品牌数: 11 
+Region 地区数: 22 
+
+== Step 3 数据质量过滤 ==
+Exposure > 1 的行数: 1224 -> 剔除(暴露期物理上不应超过 1 年)
+ClaimNb > 4 的行数: 9 -> 缩尾到 4(极端大额多赔对 Poisson 拟合有强杠杆效应)
+过滤后 freq 维度: 676789 x 12 
+
+== Step 4 特征工程 ==
+出险率(全量): 5.03 %
+log_density 范围: 0 10.204 
+driv_age_group 分布:
+
+   <25  25-35  35-45  45-55  55-65    65+ 
+ 30189 140710 170205 163725  98902  73058 
+
+== Step 5 分层抽样 ==
+目标样本量: 1e+05 , 抽样比例: 0.1478 
+抽样后 freq 维度: 99979 x 16 
+抽样后出险率: 5.02 %
+抽样后 Region 数: 22 
+抽样丢失的 Region×出险组合数: 0 
+
+== Step 6 关联赔付数据 ==
+抽样保单中发生赔付的保单数: 5015 
+赔付级样本行数: 3878 
+赔付金额(赔付级)中位数: 1172 
+全量 sev 中不在 freq 的 IDpol: 249 -> 无保单特征, 不参与关联
+抽样保单报案次数: 5279 , 已决赔案数: 3878 , 赔付转化率: 0.7346 
+报案但无已决记录的保单: 1350 ( 1.35 % of claiming policies )
+
+赔付金额 99% 分位: 20611.67 , 缩尾行数: 39 ( 1.01 % )
+
+== Step 7 落盘 ==
+已写出 freq_sample.csv   ( 8.13 MB )
+已写出 claims_sample.csv ( 0.45 MB )
+freq_sample 列:
+ [1] "IDpol"          "ClaimNb"        "Exposure"       "Area"          
+ [5] "VehPower"       "VehAge"         "DrivAge"        "BonusMalus"    
+ [9] "VehBrand"       "VehGas"         "Density"        "Region"        
+[13] "claim_occurred" "log_density"    "malus"          "driv_age_group"
+[17] "total_claim"    "paid_claim_n"   "paid_occurred" 

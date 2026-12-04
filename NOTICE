@@ -1,0 +1,14 @@
+AutoInsure: 车险定价与风险分层
+Copyright 2026 闻家陆 (2451316)
+
+本项目代码、图表与文档采用 Apache License 2.0。
+
+数据来源与许可：
+- freMTPL2 法国车险公开基准，经 OpenML 数据集 41214（freMTPL2freq）与
+  41215（freMTPL2sev）获取。
+- 基准论文：Noll, Salzmann & Wüthrich (2020), "Case Study: French Motor
+  Third-Party Liability Claims", SSRN 3164467。
+- 数据版权归原数据提供方；本项目仅用于同济大学《统计分析与建模》课程作业，
+  原始数据不随仓库分发，仓库仅保留 10MB 以内的分层抽样样本。
+
+第三方 R 包版权归各自作者所有，清单见 docs/sessionInfo.txt。
